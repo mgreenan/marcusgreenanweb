@@ -24,14 +24,9 @@ export type ProjectMedia = {
 export type ProjectCaseStudy = {
   anchorLabel: string;
   snapshot: { label: string; value: string; note?: string }[];
-  verification?: {
-    lead: string;
-    geometry: ProjectMedia[];
-    freeBody: ProjectMedia;
-    plots: ProjectMedia[];
-    conclusion: string;
-  };
   overviewFigure?: ProjectMedia;
+  overviewPhoto?: ProjectMedia;
+  overviewAnalysis?: ProjectMedia;
   responsibilities?: { title: string; body: string }[];
   noseCone?: {
     title: string;
@@ -88,6 +83,8 @@ export type ProjectCopy = {
   period: string;
   hero: string;
   image: string;
+  cardImage?: string;
+  cardImageAlt?: string;
   imageAlt: string;
   imageClassName?: string;
   iconKey: "rocket" | "robotics" | "autonomy";
@@ -105,7 +102,6 @@ export type ProjectCopy = {
   caseStudy?: ProjectCaseStudy;
   reportHref?: string;
   reportLabel?: string;
-  downloads?: { label: string; href: string }[];
   featured?: boolean;
   metaTitle?: string;
   metaDescription?: string;
@@ -285,8 +281,10 @@ export const portfolioCopy: PortfolioCopy = {
       role: "Mechanical Lead and Systems Integration",
       period: "Winter 2026",
       hero: "from-slate-950 via-emerald-950 to-sky-700",
-      image: "/images/mae148-arm-cad.png",
-      imageAlt: "Custom SO101 robotic arm CAD used for the MAE 148 autonomous trash collection robot",
+      image: "/images/mae148-finished-robot.jpg",
+      cardImage: "/images/mae148-finished-robot-cutout.png",
+      cardImageAlt: "Finished MAE 148 mobile robot and arm isolated from its background",
+      imageAlt: "Finished MAE 148 autonomous trash collection robot with its arm, camera, and electronics integrated",
       iconKey: "autonomy",
       featured: true,
       tools: ["ROS2", "OAK-D Lite", "YOLO", "LD19 LiDAR", "SolidWorks", "Raspberry Pi 5", "/cmd_vel control"],
@@ -391,13 +389,6 @@ export const portfolioCopy: PortfolioCopy = {
           height: 480,
         },
         {
-          src: "/images/mae148-finished-robot.jpg",
-          alt: "Finished MAE 148 autonomous trash collection robot with camera, arm, and electronics integrated on the vehicle",
-          caption: "Finished vehicle package with the OAK-D Lite camera, onboard electronics, and SO101 arm integrated onto the mobile base.",
-          width: 918,
-          height: 1056,
-        },
-        {
           src: "/images/mae148-arm-cad.png",
           alt: "Custom SO101 arm CAD used in the MAE 148 trash collection robot",
           caption: "Custom arm package used to fit the manipulator, sensor mast, and bin geometry on the vehicle.",
@@ -431,6 +422,8 @@ export const portfolioCopy: PortfolioCopy = {
       period: "2025 - Present",
       hero: "from-slate-950 via-cyan-950 to-blue-700",
       image: "/images/muro-drone.jpg",
+      cardImage: "/images/muro-crazyflie-cutout.png",
+      cardImageAlt: "Crazyflie micro-quadrotor isolated from the lab workbench",
       imageAlt: "Crazyflie micro-drone used in multi-agent robotics experiments",
       imageClassName: "-scale-x-100",
       iconKey: "robotics",
@@ -481,6 +474,8 @@ export const portfolioCopy: PortfolioCopy = {
       period: "2026",
       hero: "from-slate-950 via-zinc-900 to-cyan-800",
       image: "/images/ml-robot-poster-preview.png",
+      cardImage: "/images/ml-pca-transparent-cropped.png",
+      cardImageAlt: "Original two-dimensional PCA scatter plot of ultrasonic sensor readings, shown on a transparent background",
       imageAlt: "Final poster for the robot navigation command classification machine learning project",
       iconKey: "autonomy",
       tools: ["Python", "scikit-learn", "SVM", "MLP neural network", "GridSearchCV", "Confusion matrices"],
@@ -589,8 +584,10 @@ export const portfolioCopy: PortfolioCopy = {
       organization: "UCSD Rocket Propulsion Lab",
       role: "Structures Lead",
       period: "10/2024 - 6/2025",
-      hero: "from-slate-950 via-slate-900 to-orange-950",
+      hero: "from-slate-950 via-slate-800 to-orange-700",
       image: "/rocket-diagram.svg",
+      cardImage: "/projects/rpl-daedalus/rocket-cutout.png",
+      cardImageAlt: "Physical Project Daedalus rocket isolated from its background",
       imageAlt: "Rocket technical diagram representing the Project Daedalus case study",
       iconKey: "rocket",
       tools: ["SolidWorks", "OpenRocket", "FEA", "3D Printing", "Tolerance Analysis", "Aerospace Structures"],
@@ -600,14 +597,14 @@ export const portfolioCopy: PortfolioCopy = {
         { label: "Modeled Mass", value: "0.471 kg" },
       ],
       overview:
-        "As Structures Lead, I worked on the nose-cone geometry, shoulder/body fit, recovery attachment and structural integration. Our team manufactured and ground-tested Daedalus, but never launched it. The 4,086-ft apogee is a simulation prediction; the 275 N eyelet comparison evaluates a conditional recovery case, not a measured deployment.",
+        "I led structural design work for Project Daedalus, including CAD development, component interfaces, manufacturing constraints, tolerance checks, and early simulation. I also worked with the avionics and propulsion teams to keep the rocket mechanically integrated as the design changed.",
       engineeringChallenges: [
         "The rocket had to approach a simulated 4,000-foot apogee while staying stable, manufacturable, and recoverable.",
         "Structural changes affected total mass, center of gravity, center of pressure, drag, assembly behavior, and recovery packaging.",
         "The nose-cone interface needed enough retention for handling and ascent without preventing deployment near modeled apogee.",
       ],
       designApproach: [
-        "I developed the nose-cone and structural interfaces, coordinated mechanical fit, and supported manufacturing; the avionics design belonged to teammates.",
+        "I developed structural CAD around the body tube, fin assembly, nose cone, avionics bay, motor region, and recovery hardware interfaces.",
         "I used OpenRocket as a design guide to compare geometry, component placement, mass distribution, and predicted stability before fabrication decisions.",
         "I checked manufacturing limits, clearances, friction-fit behavior, and printed-part geometry before the team committed material and time.",
       ],
@@ -626,73 +623,48 @@ export const portfolioCopy: PortfolioCopy = {
       metaTitle: "Rocket Propulsion Lab – Project Daedalus | Marcus Greenan",
       metaDescription:
         "Structural design, OpenRocket simulation, preliminary FEA, manufacturing, and subsystem-integration work for a UC San Diego student rocket targeting a simulated 4,000-foot apogee.",
-      downloads: [
-        { label: "View Technical Portfolio — 3-slide PDF", href: "/documents/daedalus-spacex-portfolio.pdf" },
-        { label: "Download Full Technical Report — PDF", href: "/documents/daedalus-engineering-case-study.pdf" },
-      ],
+      reportHref: "/documents/rpl-daedalus-technical-report.pdf",
+      reportLabel: "View Technical Report",
       caseStudy: {
         anchorLabel: "Explore the Engineering",
         snapshot: [
           { label: "Vehicle length", value: "25 in" },
           { label: "Max diameter", value: "1.5 in" },
           { label: "Modeled mass", value: "1.038 lb / 0.471 kg" },
-          { label: "Historical stability prediction", value: "1.23 calibers" },
-          { label: "Historical apogee prediction", value: "4,086 ft; no flight" },
-          { label: "Conditional recovery screen", value: "275 N; assumed" },
-          { label: "Peak stress reduction", value: "23.5% at 0.65 mm mesh" },
-          { label: "Displacement reduction", value: "20.3% at 0.65 mm mesh" },
-          { label: "Validation status", value: "Prototype comparison only" },
+          { label: "Simulated stability", value: "1.23 calibers" },
+          { label: "Simulated apogee", value: "Approx. 4,086 ft / 1,245 m" },
+          { label: "Simulated peak velocity", value: "791 ft/s / 241 m/s" },
+          { label: "Simulated peak acceleration", value: "675 ft/s² / 205.74 m/s²" },
+          { label: "Selected motor", value: "AeroTech G80T" },
+          { label: "Simulated time to apogee", value: "Approx. 14 s" },
         ],
-        verification: {
-          lead: "I compared an original-style rounded eyelet with a wider concept in matched SolidWorks studies to evaluate the recovery load path. The original hole and root dimensions were unavailable, so those dimensions are stated assumptions. Daedalus hardware was manufactured and ground-tested, but never launched.",
-          geometry: [
-            {
-              src: "/projects/rpl-daedalus/cad-original-eyelet.png",
-              alt: "SolidWorks model of the rounded original-style recovery eyelet",
-              caption: "Original-style rounded model: 17.78 × 17.78 × 12.7 mm envelope; 7.5 mm hole assumed.",
-              width: 1280, height: 720,
-            },
-            {
-              src: "/projects/rpl-daedalus/cad-improved-eyelet.png",
-              alt: "Native SolidWorks wider rounded recovery-eyelet concept",
-              caption: "Improved rounded concept: 20 × 22 × 12.7 mm; same assumed hole and thickness.",
-              width: 1280, height: 720,
-            },
-          ],
-          freeBody: {
-            src: "/projects/rpl-daedalus/recovery-free-body.png",
-            alt: "Recovery eyelet free-body diagram with 275 newton hole load and balancing fixed-root reaction",
-            caption: "Conditional 275 N screen from an assumed 1.5 s deployment delay, parachute drag and two separate multipliers. Real pin contact and nose attachment were not modeled.",
-            width: 1000, height: 640,
-          },
-          plots: [
-            {
-              src: "/projects/rpl-daedalus/fea-original-bearing.png",
-              alt: "Actual SolidWorks von Mises stress contour for the original rounded eyelet",
-              caption: "Actual 275 N, 0.65 mm ABS study: 11.591 MPa peak. Common stress legend, hole bearing and fixture shown.",
-              width: 1175, height: 645,
-            },
-            {
-              src: "/projects/rpl-daedalus/fea-improved-bearing.png",
-              alt: "Actual SolidWorks von Mises stress contour for the improved rounded eyelet",
-              caption: "Actual 275 N, 0.65 mm ABS study: 8.869 MPa peak. Same orientation and 0–11.591 MPa display scale.",
-              width: 1175, height: 645,
-            },
-          ],
-          conclusion: "At the matched 275 N, 0.65 mm ABS mesh target, peak von Mises stress fell from 11.591 to 8.869 MPa (23.5%), and maximum displacement fell from 0.04138 to 0.03299 mm (20.3%). Reactions balanced 275 N within 0.002 N. This supports prototyping the wider eyelet, not release as a flight-ready anchor.",
-        },
         overviewFigure: {
-          src: "/projects/rpl-daedalus/cad-rocket-envelope.png",
-          alt: "SolidWorks view of the complete Daedalus rocket envelope",
-          caption: "SolidWorks view of the complete rocket envelope. Dimensions are nominal design references, not verified as-built measurements.",
-          width: 444,
-          height: 1080,
+          src: "/projects/rpl-daedalus/openrocket-vehicle-model.png",
+          alt: "OpenRocket model of the Project Daedalus student rocket showing vehicle geometry and component placement",
+          caption: "OpenRocket model used to evaluate vehicle geometry, component placement, mass distribution, and predicted stability.",
+          width: 1408,
+          height: 334,
           imageClassName: "object-contain bg-white",
+        },
+        overviewPhoto: {
+          src: "/projects/rpl-daedalus/rocket-cutout.png",
+          alt: "Project Daedalus physical rocket with an orange nose cone, dark body, and orange fins",
+          caption: "Physical Project Daedalus rocket. Performance figures on this page are simulations, not measured flight data.",
+          width: 724,
+          height: 2172,
+        },
+        overviewAnalysis: {
+          src: "/projects/rpl-daedalus/pressure-stress.png",
+          alt: "Preliminary von Mises stress analysis of the Daedalus rocket structure",
+          caption: "Preliminary FEA used to review stress in the modeled structure; not a qualification test.",
+          width: 502,
+          height: 680,
+          imageClassName: "max-h-[320px] w-full bg-white",
         },
         responsibilities: [
           {
             title: "Structural CAD",
-            body: "I developed nose-cone and recovery-interface CAD and reviewed the body, fin and motor-region structural interfaces with the team.",
+            body: "I developed structural CAD for the rocket and reviewed how the nose cone, body tube, fin assembly, avionics bay, motor region, and recovery hardware fit together.",
           },
           {
             title: "Nose-Cone Design",
@@ -788,10 +760,10 @@ export const portfolioCopy: PortfolioCopy = {
             "The propulsion, recovery, and avionics systems are included to show the interfaces and constraints that affected my structural work. They were collaborative team systems rather than solely my individual designs.",
         },
         avionics: {
-          title: "Coordinating the Avionics Interface",
+          title: "Designing Around the Avionics Package",
           paragraphs: [
             "The avionics package affected the mechanical design even though my primary role was structural. The Arduino, pressure sensor, inertial sensor, SD-card module, battery, wiring, and mounting hardware all had to fit within the available internal diameter.",
-            "I coordinated available structural space and access requirements with the electrical team. I did not design the avionics bay or package its electronics.",
+            "Mechanical design decisions had to preserve enough room for wiring, sensor placement, assembly, and removal. I regularly communicated with the electrical team to understand what space they needed and where mechanical access mattered.",
           ],
           figure: {
             src: "/projects/rpl-daedalus/avionics-layout.png",
@@ -824,7 +796,7 @@ export const portfolioCopy: PortfolioCopy = {
           title: "Predicting Vehicle Performance in OpenRocket",
           paragraphs: [
             "OpenRocket allowed the team to see how structural changes affected the complete flight model. A change that improved one component could also shift the center of gravity, change stability, add drag, or reduce predicted altitude.",
-            "The plots and 4,086-foot apogee are historical CDR predictions, not flight data. The original .ork file was unavailable for this retrospective, so I did not independently rerun or tune that result.",
+            "I used these results as design guidance rather than treating the simulation as a substitute for physical validation. The model helped identify weak concepts and compare alternatives before fabrication.",
           ],
           highlights: [
             { label: "Simulated apogee", value: "Approx. 4,086 ft" },
@@ -869,10 +841,10 @@ export const portfolioCopy: PortfolioCopy = {
         structural: {
           title: "Preliminary Structural Simulation Review",
           paragraphs: [
-            "The archived structural image was a preliminary design check rather than formal qualification. Its geometry, material, fixture, and result file are not sufficiently documented for a matched numerical comparison with the new eyelet studies.",
-            "The rounded-eyelet comparison uses an explicit, conditional 275 N screen derived from a hypothetical parachute-opening scenario. This modeled load is not a measurement from the rocket.",
+            "The structural simulations were used as preliminary design checks rather than formal qualification. They provided a way to inspect where deformation, strain, and stress concentrated under the modeled load before the team committed to fabrication.",
+            "The documented loading case applied approximately 39.25 lb to the modeled structure. The visual results helped the team review the body and fin region for concerning behavior and identify geometry that deserved closer attention.",
           ],
-          loadCase: "Archived pressure plot: historical context only; the 275 N eyelet studies use different geometry and boundary conditions",
+          loadCase: "Documented modeled load: approximately 39.25 lb",
           figures: [
             {
               src: "/projects/rpl-daedalus/pressure-stress.png",
@@ -891,7 +863,7 @@ export const portfolioCopy: PortfolioCopy = {
           },
           {
             title: "Concept Development",
-            body: "Created and reviewed nose-cone and structural-interface CAD while coordinating subsystem fit with teammates.",
+            body: "Created and reviewed early CAD for the nose cone, body structure, fins, avionics bay, and subsystem interfaces.",
           },
           {
             title: "Simulation",

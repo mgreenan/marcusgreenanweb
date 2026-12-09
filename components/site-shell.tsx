@@ -222,14 +222,14 @@ function AboutSection({ copy }: { copy: PortfolioCopy }) {
   return (
     <MotionSection id="about" eyebrow={copy.about.eyebrow} title={copy.about.title} subtitle={copy.about.paragraphs[0]}>
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="grid gap-6">
-          <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-6">
+        <div className="grid content-start gap-6">
+          <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5 md:p-6">
             <div className="flex flex-col items-center text-center">
-              <div className="relative h-40 w-40 overflow-hidden rounded-full border border-white/10 shadow-[0_14px_30px_rgba(0,0,0,0.32)] md:h-48 md:w-48">
-                <Image src={copy.about.headshot.src} alt={copy.about.headshot.alt} fill className="object-cover" />
+              <div className="relative h-44 w-44 overflow-hidden rounded-full border border-white/10 shadow-[0_14px_30px_rgba(0,0,0,0.32)] md:h-56 md:w-56">
+                <Image src={copy.about.headshot.src} alt={copy.about.headshot.alt} fill className="scale-[1.36] object-cover" />
               </div>
               <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[rgb(var(--muted))]">{copy.about.headshot.caption}</p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                 {copy.about.headshot.links.map((item) => (
                   <a
                     key={item.label}
@@ -356,17 +356,18 @@ function FeaturedProject({ project }: { project: ProjectCopy }) {
         </div>
         <div className="grid gap-4">
           <PhotoWithCaption
-            src={project.image}
+            src={project.cardImage ?? project.image}
             alt={project.imageAlt}
-            caption="Arm package and mounting geometry for the MAE 148 autonomous trash collection robot."
-            width={1642}
-            height={1272}
+            caption="Finished vehicle package with the camera, onboard electronics, and robotic arm integrated onto the mobile base."
+            width={1169}
+            height={1345}
             sizes="(min-width: 1024px) 42vw, 100vw"
             className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-4"
-            imageClassName="rounded-[1.15rem] border border-white/10 bg-white"
+            imageClassName="rounded-[1.15rem] border border-white/10 bg-[rgb(var(--bg-soft)_/_0.48)]"
+            imageStyle={{ objectFit: "contain" }}
           />
           <div className="grid gap-4 sm:grid-cols-2">
-            {project.media?.filter((item) => item.type !== "video").slice(1).map((item) => (
+            {project.media?.filter((item) => item.type !== "video" && item.src !== project.image).map((item) => (
               <PhotoWithCaption
                 key={item.src}
                 src={item.src}

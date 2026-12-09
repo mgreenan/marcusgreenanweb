@@ -11,22 +11,40 @@ const projectIcons = {
 
 export function ProjectCard({ project }: { project: ProjectCopy }) {
   const Icon = projectIcons[project.iconKey];
+  const hasCutout = Boolean(project.cardImage);
 
   return (
     <article
       className="group overflow-hidden rounded-[1.4rem] border border-white/10 bg-[rgb(var(--bg-soft)_/_0.48)] transition hover:border-white/25"
     >
       <div className="grid gap-0 lg:grid-cols-[0.82fr_1.18fr]">
-        <div className="relative min-h-[300px] overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 34vw, 100vw"
-            className={`object-cover ${project.imageClassName ?? ""}`}
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,10,16,0.1),rgba(7,10,16,0.82))]" />
-          <div className="relative flex h-full flex-col justify-end p-5 md:p-6">
+        <div className="relative flex min-h-[300px] flex-col overflow-hidden border-b border-white/10 lg:border-b-0 lg:border-r">
+          {hasCutout ? (
+            <div className="relative min-h-[390px] flex-1 bg-[rgb(var(--bg-soft)_/_0.48)] sm:min-h-[470px] lg:min-h-[560px]">
+              <Image
+                src={project.cardImage!}
+                alt={project.cardImageAlt ?? project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 34vw, 100vw"
+                className={project.slug === "robot-navigation-command-classification" ? "object-contain p-8 sm:p-10" : project.slug === "multi-agent-robotics-coverage" ? "rotate-[-24deg] scale-[1.18] object-contain p-7" : "object-contain px-10 py-8 sm:px-16 sm:py-10"}
+              />
+              {project.slug === "robot-navigation-command-classification" ? (
+                <span className="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.18em] text-white/55">2D PCA / original analysis</span>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 34vw, 100vw"
+                className={`object-cover ${project.imageClassName ?? ""}`}
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,10,16,0.1),rgba(7,10,16,0.82))]" />
+            </>
+          )}
+          <div className={`relative flex flex-col justify-end p-5 md:p-6 ${hasCutout ? "border-t border-white/10" : "h-full"}`}>
             <div className="mb-3 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.22em] text-white/72">
               <span>{project.organization}</span>
               <Icon className="h-5 w-5 text-white/75" />
